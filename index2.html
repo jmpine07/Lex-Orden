@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex &amp; Orden | Asesoría Penal</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Animación personalizada de Tailwind 4 -->
+    <style type="text/tailwindcss">
+        @theme {
+            --animate-carrusel: carrusel 30s linear infinite;
+            @keyframes carrusel {
+                from { transform: translateX(0); }
+                to { transform: translateX(-50%); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#111827] text-slate-50 font-sans">
+    <!-- 1. HEADER -->
+    <header class="relative z-50">
+        <div class="max-w-5xl mx-auto px-6 py-6 flex justify-between items-center">
+            <a href="#inicio" class="flex items-center gap-2 text-xl font-bold tracking-wide">
+                <img src="img/search.svg" alt="" class="size-6">
+                <span>Lex &amp; Orden</span>
+            </a>
+            <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+                <a href="#servicios" class="hover:text-amber-400 transition-colors duration-300">Servicios</a>
+                <a href="#galeria" class="hover:text-amber-400 transition-colors duration-300">Galería</a>
+                <a href="#proceso" class="hover:text-amber-400 transition-colors duration-300">Proceso</a>
+                <a href="#resenas" class="hover:text-amber-400 transition-colors duration-300">Reseñas</a>
+                <a href="#contacto" class="hover:text-amber-400 transition-colors duration-300">Contacto</a>
+            </nav>
+            <details class="relative md:hidden">
+                <summary aria-label="Menú de navegación" class="cursor-pointer list-none text-2xl text-amber-400 [&::-webkit-details-marker]:hidden">☰</summary>
+                <nav aria-label="Navegación móvil" class="absolute right-0 top-full mt-3 z-50 w-48 bg-[#233044] border border-slate-700 rounded-xl shadow-lg p-4 flex flex-col gap-4 text-sm">
+                    <a href="#servicios" class="hover:text-amber-400 transition-colors duration-300">Servicios</a>
+                    <a href="#galeria" class="hover:text-amber-400 transition-colors duration-300">Galería</a>
+                    <a href="#proceso" class="hover:text-amber-400 transition-colors duration-300">Proceso</a>
+                    <a href="#resenas" class="hover:text-amber-400 transition-colors duration-300">Reseñas</a>
+                    <a href="#contacto" class="hover:text-amber-400 transition-colors duration-300">Contacto</a>
+                </nav>
+            </details>
+        </div>
+    </header>
+    <main>
+        <!-- 2. HERO -->
+        <section id="inicio" class="bg-linear-to-tr from-[#111827] via-[#111827] to-[#302719] border-b border-slate-800">
+            <div class="max-w-5xl mx-auto px-6 py-10 md:py-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div>
+                    <span class="inline-block bg-amber-500/15 text-amber-400 text-xs font-bold uppercase rounded-full px-3 py-1">Asesoría Penal &amp; Investigación Privada</span>
+                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mt-4">Defensa estratégica respaldada por evidencia real</h1>
+                    <p class="text-slate-300 text-base leading-relaxed mt-4">Combinamos rigor jurídico, peritaje policial y análisis investigativo para proteger tus derechos en cada etapa del proceso legal.</p>
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-3 mt-6 text-center">
+                        <a href="#contacto" class="bg-amber-500 text-black font-bold text-sm px-6 py-3 rounded-lg hover:bg-amber-400 transition-colors duration-300">Solicitar consulta</a>
+                        <a href="#servicios" class="border border-slate-700 text-white font-bold text-sm px-6 py-3 rounded-lg hover:bg-slate-800 transition-colors duration-300">Ver áreas clave</a>
+                    </div>
+                </div>
+                <div class="flex justify-center items-center">
+                    <div class="bg-[#233044] border border-slate-700 rounded-2xl shadow-xl p-8 w-full max-w-64 flex flex-col items-center gap-4">
+                        <img src="img/courthouse.png" alt="" class="size-24 object-contain">
+                        <p class="text-amber-400 font-bold text-sm text-center">Respaldo Legal Integral</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 3. SERVICIOS -->
+        <section id="servicios" class="bg-[#111827] py-10 md:py-16">
+            <div class="max-w-6xl mx-auto px-6">
+                <header class="text-center mb-8">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Especialidades</span>
+                    <h2 class="text-2xl md:text-3xl font-bold mt-3">Áreas de Práctica y Peritaje</h2>
+                    <p class="text-slate-300 text-sm mt-3">Cuatro pilares fundamentales con atención personalizada y seguimiento continuo.</p>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <article class="bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col hover:-translate-y-1 transition-transform duration-300 motion-reduce:transform-none motion-reduce:translate-none">
+                        <div class="bg-[#151F30] size-14 rounded-xl flex items-center justify-center">
+                            <img src="img/courthouse.png" alt="" class="size-9 object-contain">
+                        </div>
+                        <h3 class="text-base font-bold mt-4">Litigio en Tribunales</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-2">Representación técnica en audiencias, recursos de apelación y defensa constitucional.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-3">Fuente: <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">Flaticon — Hilmy Abiyyu A.</a></small>
+                    </article>
+                    <article class="bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col hover:-translate-y-1 transition-transform duration-300 motion-reduce:transform-none motion-reduce:translate-none">
+                        <div class="bg-[#151F30] size-14 rounded-xl flex items-center justify-center">
+                            <img src="img/detective.png" alt="" class="size-9 object-contain">
+                        </div>
+                        <h3 class="text-base font-bold mt-4">Investigación Privada</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-2">Recolección lícita de pruebas, reconstrucción de hechos y análisis documental.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-3">Fuente: <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">Flaticon — Hilmy Abiyyu A.</a></small>
+                    </article>
+                    <article class="bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col hover:-translate-y-1 transition-transform duration-300 motion-reduce:transform-none motion-reduce:translate-none">
+                        <div class="bg-[#151F30] size-14 rounded-xl flex items-center justify-center">
+                            <img src="img/policeman.png" alt="" class="size-9 object-contain">
+                        </div>
+                        <h3 class="text-base font-bold mt-4">Auditoría Policial</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-2">Revisión de cadenas de custodia, actas de detención y cumplimiento de protocolos.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-3">Fuente: <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">Flaticon — Hilmy Abiyyu A.</a></small>
+                    </article>
+                    <article class="bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col hover:-translate-y-1 transition-transform duration-300 motion-reduce:transform-none motion-reduce:translate-none">
+                        <div class="bg-[#151F30] size-14 rounded-xl flex items-center justify-center">
+                            <img src="img/handcuffs.png" alt="" class="size-9 object-contain">
+                        </div>
+                        <h3 class="text-base font-bold mt-4">Defensa Penal Urgente</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-2">Asistencia inmediata ante detenciones, medidas cautelares y procesos penales.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-3">Fuente: <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">Flaticon — Hilmy Abiyyu A.</a></small>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- 4. GALERIA -->
+        <section id="galeria" class="bg-[#151F30] py-10 md:py-16">
+            <div class="max-w-5xl mx-auto px-6">
+                <header class="text-center mb-8">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Recorrido Visual</span>
+                    <h2 class="text-2xl md:text-3xl font-bold mt-3">Nuestros Recursos en Acción</h2>
+                    <p class="text-slate-300 text-sm mt-3">Desliza entre los cuatro ejes operativos utilizando los controles del carrusel.</p>
+                </header>
+                <div class="relative overflow-hidden bg-[#233044] rounded-xl border border-slate-700">
+                    <!-- Los radios controlan la diapositiva activa -->
+                    <input type="radio" name="galeria" id="slide1" aria-label="Diapositiva 1" class="peer/slide1 sr-only" checked>
+                    <input type="radio" name="galeria" id="slide2" aria-label="Diapositiva 2" class="peer/slide2 sr-only">
+                    <input type="radio" name="galeria" id="slide3" aria-label="Diapositiva 3" class="peer/slide3 sr-only">
+                    <input type="radio" name="galeria" id="slide4" aria-label="Diapositiva 4" class="peer/slide4 sr-only">
+                    <!-- Pista: cada diapositiva ocupa el 100% de su ancho -->
+                    <div class="flex w-full transition-transform duration-700 ease-in-out motion-reduce:transition-none
+                                peer-checked/slide1:translate-x-0 peer-checked/slide2:-translate-x-full
+                                peer-checked/slide3:-translate-x-[200%] peer-checked/slide4:-translate-x-[300%]">
+                        <article class="w-full shrink-0 flex flex-col items-center justify-center text-center px-14 md:px-16 py-8 md:py-10">
+                            <img src="img/courthouse.png" alt="" class="size-20 md:size-24 object-contain mb-5">
+                            <h3 class="text-xl font-bold">01. Sede Judicial</h3>
+                            <p class="text-slate-300 text-sm mt-3">Estrategia procesal sólida ante juzgados y tribunales colegiados.</p>
+                            <small class="text-xs text-amber-400 mt-3">Fuente: Hilmy Abiyyu A. (Flaticon)</small>
+                        </article>
+                        <article class="w-full shrink-0 flex flex-col items-center justify-center text-center px-14 md:px-16 py-8 md:py-10">
+                            <img src="img/detective.png" alt="" class="size-20 md:size-24 object-contain mb-5">
+                            <h3 class="text-xl font-bold">02. Investigación de Campo</h3>
+                            <p class="text-slate-300 text-sm mt-3">Verificación de testimonios, peritajes técnicos y análisis forense.</p>
+                            <small class="text-xs text-amber-400 mt-3">Fuente: Hilmy Abiyyu A. (Flaticon)</small>
+                        </article>
+                        <article class="w-full shrink-0 flex flex-col items-center justify-center text-center px-14 md:px-16 py-8 md:py-10">
+                            <img src="img/policeman.png" alt="" class="size-20 md:size-24 object-contain mb-5">
+                            <h3 class="text-xl font-bold">03. Control de Procedimientos</h3>
+                            <p class="text-slate-300 text-sm mt-3">Evaluación estricta de la legalidad en actuaciones e informes policiales.</p>
+                            <small class="text-xs text-amber-400 mt-3">Fuente: Hilmy Abiyyu A. (Flaticon)</small>
+                        </article>
+                        <article class="w-full shrink-0 flex flex-col items-center justify-center text-center px-14 md:px-16 py-8 md:py-10">
+                            <img src="img/handcuffs.png" alt="" class="size-20 md:size-24 object-contain mb-5">
+                            <h3 class="text-xl font-bold">04. Garantías y Debido Proceso</h3>
+                            <p class="text-slate-300 text-sm mt-3">Protección efectiva de derechos fundamentales desde el primer minuto.</p>
+                            <small class="text-xs text-amber-400 mt-3">Fuente: Hilmy Abiyyu A. (Flaticon)</small>
+                        </article>
+                    </div>
+                    <!-- Indicadores -->
+                    <div class="flex justify-center gap-3 pb-5
+                                peer-checked/slide1:[&>label:nth-child(1)]:bg-amber-500 peer-focus-visible/slide1:[&>label:nth-child(1)]:ring-2
+                                peer-checked/slide2:[&>label:nth-child(2)]:bg-amber-500 peer-focus-visible/slide2:[&>label:nth-child(2)]:ring-2
+                                peer-checked/slide3:[&>label:nth-child(3)]:bg-amber-500 peer-focus-visible/slide3:[&>label:nth-child(3)]:ring-2
+                                peer-checked/slide4:[&>label:nth-child(4)]:bg-amber-500 peer-focus-visible/slide4:[&>label:nth-child(4)]:ring-2">
+                        <label for="slide1" class="size-3 rounded-full bg-slate-500 cursor-pointer ring-amber-300"><span class="sr-only">Diapositiva 1</span></label>
+                        <label for="slide2" class="size-3 rounded-full bg-slate-500 cursor-pointer ring-amber-300"><span class="sr-only">Diapositiva 2</span></label>
+                        <label for="slide3" class="size-3 rounded-full bg-slate-500 cursor-pointer ring-amber-300"><span class="sr-only">Diapositiva 3</span></label>
+                        <label for="slide4" class="size-3 rounded-full bg-slate-500 cursor-pointer ring-amber-300"><span class="sr-only">Diapositiva 4</span></label>
+                    </div>
+                    <!-- Un par de flechas por diapositiva -->
+                    <div class="hidden peer-checked/slide1:block">
+                        <label for="slide4" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 size-8 md:size-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❮</span><span class="sr-only">Diapositiva anterior</span></label>
+                        <label for="slide2" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 size-8 md:size-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❯</span><span class="sr-only">Diapositiva siguiente</span></label>
+                    </div>
+                    <div class="hidden peer-checked/slide2:block">
+                        <label for="slide1" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 size-8 md:size-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❮</span><span class="sr-only">Diapositiva anterior</span></label>
+                        <label for="slide3" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 size-8 md:size-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❯</span><span class="sr-only">Diapositiva siguiente</span></label>
+                    </div>
+                    <div class="hidden peer-checked/slide3:block">
+                        <label for="slide2" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 size-8 md:size-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❮</span><span class="sr-only">Diapositiva anterior</span></label>
+                        <label for="slide4" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 size-8 md:size-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❯</span><span class="sr-only">Diapositiva siguiente</span></label>
+                    </div>
+                    <div class="hidden peer-checked/slide4:block">
+                        <label for="slide3" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 size-8 md:size-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❮</span><span class="sr-only">Diapositiva anterior</span></label>
+                        <label for="slide1" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 size-8 md:size-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❯</span><span class="sr-only">Diapositiva siguiente</span></label>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 5. PROCESO -->
+        <section id="proceso" class="bg-[#111827] py-10 md:py-16">
+            <div class="max-w-6xl mx-auto px-6">
+                <header class="text-center mb-8">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Metodología</span>
+                    <h2 class="text-2xl md:text-3xl font-bold mt-3">¿Cómo abordamos cada caso?</h2>
+                    <p class="text-slate-300 text-sm mt-3">Un flujo transparente diseñado para responder con rapidez y precisión técnica.</p>
+                </header>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="bg-[#1e293b] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                        <span class="text-4xl font-bold text-amber-500">01</span>
+                        <h3 class="text-lg font-bold mt-4">Diagnóstico Inicial</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">Evaluamos la carpeta de investigación, antecedentes y riesgos procesales inmediatos.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-4">Fuente: <span class="text-amber-400">Protocolo Interno Lex &amp; Orden</span></small>
+                    </article>
+                    <article class="bg-[#1e293b] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                        <span class="text-4xl font-bold text-amber-500">02</span>
+                        <h3 class="text-lg font-bold mt-4">Recopilación Probatoria</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">Coordinamos peritajes independientes, entrevistas y análisis de cadena de custodia.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-4">Fuente: <span class="text-amber-400">Protocolo Interno Lex &amp; Orden</span></small>
+                    </article>
+                    <article class="bg-[#1e293b] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                        <span class="text-4xl font-bold text-amber-500">03</span>
+                        <h3 class="text-lg font-bold mt-4">Defensa en Audiencia</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">Sustentamos la teoría del caso con argumentos claros, pruebas sólidas y seguimiento continuo.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-4">Fuente: <span class="text-amber-400">Protocolo Interno Lex &amp; Orden</span></small>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- 6. RESENAS -->
+        <section id="resenas" class="bg-[#151F30] py-10 md:py-16">
+            <div class="max-w-6xl mx-auto px-6">
+                <header class="text-center mb-8">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Recomendaciones</span>
+                    <h2 class="text-2xl md:text-3xl font-bold mt-3">Lo que dicen nuestros clientes</h2>
+                    <p class="text-slate-300 text-sm mt-3">Testimonios continuos sobre nuestra atención jurídica y rigor investigativo.</p>
+                </header>
+                <!-- Pausa manual y pausa al pasar el cursor -->
+                <input type="checkbox" id="pausar-resenas" class="peer sr-only">
+                <label for="pausar-resenas" class="inline-block mb-3 cursor-pointer text-sm text-amber-400 peer-focus-visible:ring-2 peer-checked:[&>span:first-child]:hidden peer-checked:[&>span:last-child]:inline motion-reduce:hidden"><span>Pausar reseñas</span><span class="hidden">Reanudar reseñas</span></label>
+                <div tabindex="0" aria-label="Carrusel de reseñas" class="overflow-hidden group motion-reduce:overflow-x-auto peer-checked:[&>div]:[animation-play-state:paused]">
+                    <div class="flex w-max animate-carrusel group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:animate-none">
+                        <!-- Grupo original -->
+                        <div class="flex gap-4 pr-4">
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Su auditoría policial detectó inconsistencias clave en el acta y logramos el sobreseimiento en la primera audiencia.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Carlos Mendoza — Defensa Penal</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Reseña verificada de cliente — Lex &amp; Orden</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Atención inmediata a medianoche y acompañamiento claro en todo momento. Transmiten muchísima seguridad.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Laura Jiménez — Asesoría Urgente</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Directorio Jurídico Nacional</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“El informe de investigación privada fue determinante para respaldar nuestra postura ante el tribunal.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Roberto Paredes — Litigio Corporativo</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Reseña verificada de cliente — Lex &amp; Orden</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Profesionalismo impecable, explican cada paso sin tecnicismos innecesarios y cumplen cada plazo.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Valeria Soto — Defensa Constitucional</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Encuesta de Satisfacción 2026</span></small>
+                            </article>
+                        </div>
+                        <!-- Grupo duplicado para el bucle infinito -->
+                        <div class="flex gap-4 pr-4 motion-reduce:hidden" aria-hidden="true">
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Su auditoría policial detectó inconsistencias clave en el acta y logramos el sobreseimiento en la primera audiencia.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Carlos Mendoza — Defensa Penal</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Reseña verificada de cliente — Lex &amp; Orden</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Atención inmediata a medianoche y acompañamiento claro en todo momento. Transmiten muchísima seguridad.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Laura Jiménez — Asesoría Urgente</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Directorio Jurídico Nacional</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“El informe de investigación privada fue determinante para respaldar nuestra postura ante el tribunal.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Roberto Paredes — Litigio Corporativo</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Reseña verificada de cliente — Lex &amp; Orden</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Profesionalismo impecable, explican cada paso sin tecnicismos innecesarios y cumplen cada plazo.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Valeria Soto — Defensa Constitucional</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Encuesta de Satisfacción 2026</span></small>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 7. CONTACTO -->
+        <section id="contacto" class="bg-[#111827] py-10 md:py-16">
+            <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="min-w-0">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Contacto Directo</span>
+                    <h2 class="text-2xl md:text-3xl font-bold leading-tight mt-3">Agenda una evaluación confidencial</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed mt-4">Cuéntanos brevemente tu situación. Nuestro equipo responderá con absoluta reserva y orientación inicial.</p>
+                    <ul class="space-y-4 mt-6">
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <img src="img/user.svg" alt="" class="size-5 shrink-0">
+                            <span>Atención personalizada 24/7</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <img src="img/envelope.svg" alt="" class="size-5 shrink-0">
+                            <a href="mailto:contacto@lexyorden.ejemplo" class="break-all hover:text-amber-400 transition-colors">contacto@lexyorden.ejemplo</a>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <img src="img/whatsapp.svg" alt="" class="size-5 shrink-0">
+                            <a href="tel:+525500000000" class="hover:text-amber-400 transition-colors">+52 55 0000 0000</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="min-w-0">
+                    <!-- Formulario de práctica: no existe un servidor receptor -->
+                    <form method="post" class="bg-[#233044] border border-slate-700 rounded-xl shadow-lg p-6 space-y-4">
+                        <div>
+                            <label for="nombre" class="block text-sm font-medium text-slate-200 mb-2">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Martínez" required class="w-full bg-[#111827] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-500 focus:outline-hidden focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                        </div>
+                        <div>
+                            <label for="correo" class="block text-sm font-medium text-slate-200 mb-2">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="ana@correo.com" required class="w-full bg-[#111827] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-500 focus:outline-hidden focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                        </div>
+                        <div>
+                            <label for="caso" class="block text-sm font-medium text-slate-200 mb-2">Resumen del caso</label>
+                            <textarea id="caso" name="caso" placeholder="Describe brevemente tu consulta..." rows="5" required class="w-full bg-[#111827] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-500 focus:outline-hidden focus:ring-2 focus:ring-amber-500/30 transition-colors resize-y"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-500 text-black font-bold text-sm rounded-lg px-6 py-3 cursor-pointer hover:bg-amber-400 transition-colors duration-300">Enviar consulta</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- 8. FOOTER -->
+    <footer class="bg-[#111827] border-t border-slate-800 py-8">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <a href="#inicio" class="flex items-center justify-center md:justify-start gap-2 text-lg font-bold">
+                    <img src="img/search.svg" alt="" class="size-5">
+                    <span>Lex &amp; Orden</span>
+                </a>
+                <p class="text-xs text-slate-400 mt-2">Sitio SPA desarrollado únicamente con HTML5 y CSS3.</p>
+                <small class="block text-xs text-slate-400 mt-2">Créditos de íconos: íconos diseñados por <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline hover:text-amber-300">Hilmy Abiyyu A. en Flaticon.</a></small>
+            </div>
+            <!-- Enlaces sociales provisionales -->
+            <nav aria-label="Redes sociales" class="flex items-center gap-3">
+                <a href="#" class="size-10 bg-[#233044] border border-slate-700 rounded-lg flex items-center justify-center hover:bg-amber-500 hover:border-amber-500 transition-colors duration-300">
+                    <img src="img/instagram.svg" alt="Instagram" class="size-5">
+                </a>
+                <a href="#" class="size-10 bg-[#233044] border border-slate-700 rounded-lg flex items-center justify-center hover:bg-amber-500 hover:border-amber-500 transition-colors duration-300">
+                    <img src="img/whatsapp.svg" alt="WhatsApp" class="size-5">
+                </a>
+                <a href="mailto:contacto@lexyorden.ejemplo" class="size-10 bg-[#233044] border border-slate-700 rounded-lg flex items-center justify-center hover:bg-amber-500 hover:border-amber-500 transition-colors duration-300">
+                    <img src="img/envelope.svg" alt="Correo electrónico" class="size-5">
+                </a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
