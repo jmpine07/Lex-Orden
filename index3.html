@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex &amp; Orden | Asesoría Penal</title>
+    <!-- Tailwind CSS 3.4.17: CDN de desarrollo; requiere conexión a Internet. -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- CSS personalizado: únicamente para el movimiento del carrusel automático.
+         No requiere tailwind.config, JavaScript propio, npm ni compilación. -->
+    <style>
+        /* Dos grupos idénticos: al mover la pista un 50%, la copia sustituye al original. */
+        @keyframes carrusel {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* 30 segundos por ciclo, velocidad constante y repetición infinita. */
+        .animate-carrusel {
+            animation: carrusel 30s linear infinite;
+        }
+
+        /* Pausa mediante ratón, teclado o checkbox persistente. */
+        .ventana-resenas:hover .animate-carrusel,
+        .ventana-resenas:focus-within .animate-carrusel,
+        #pausar-resenas:checked ~ .ventana-resenas .animate-carrusel {
+            animation-play-state: paused;
+        }
+
+        /* Respeta la preferencia del sistema de reducir movimiento. */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-carrusel { animation: none; }
+        }
+    </style>
+    <!-- Respaldo opcional: mantiene el diseño si el CDN no responde. -->
+    <style>
+/* Respaldo manual de las utilidades utilizadas: solo tiene prioridad baja.
+   Si el CDN funciona, Tailwind conserva prioridad. No es Tailwind compilado. */
+@layer respaldo {
+*,::before,::after{box-sizing:border-box;border:0 solid #e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,blockquote,ul{margin:0}
+h1,h2,h3{font-size:inherit;font-weight:inherit}
+ul{list-style:none;padding:0}
+a{color:inherit;text-decoration:inherit}
+img{display:block;max-width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit;margin:0}
+button{background:transparent}
+small{font-size:80%}
+details:not([open])> :not(summary){display:none}
+.space-y-4> :not([hidden])~ :not([hidden]){margin-top:1rem}
+.-translate-y-1\/2{transform:translateY(-50%)}
+.absolute{position:absolute}
+.bg-\[\#111827\]{background-color:#111827}
+.bg-\[\#151F30\]{background-color:#151F30}
+.bg-\[\#1e293b\]{background-color:#1e293b}
+.bg-\[\#233044\]{background-color:#233044}
+.bg-amber-500{background-color:#f59e0b}
+.bg-amber-500\/\[0\.15\]{background-color:rgb(245 158 11 / .15)}
+.bg-gradient-to-tr{background-image:linear-gradient(to top right,#111827,#111827,#302719)}
+.bg-slate-500{background-color:#64748b}
+.bg-slate-900{background-color:#0f172a}
+.block{display:block}
+.border{border-width:1px}
+.border-b{border-bottom-width:1px}
+.border-slate-600{border-color:#475569}
+.border-slate-700{border-color:#334155}
+.border-slate-800{border-color:#1e293b}
+.border-t{border-top-width:1px}
+.break-all{word-break:break-all}
+.cursor-pointer{cursor:pointer}
+.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.focus\:border-amber-500:focus{border-color:#f59e0b}
+.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}
+.focus\:ring-2:focus{box-shadow:0 0 0 2px var(--respaldo-ring,#fcd34d)}
+.focus\:ring-amber-500\/30:focus{--respaldo-ring:#f59e0b4d}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.font-sans{font-family:ui-sans-serif,system-ui,sans-serif}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1.0rem}
+.gap-5{gap:1.25rem}
+.gap-6{gap:1.5rem}
+.gap-8{gap:2.0rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.h-10{height:2.5rem}
+.h-14{height:3.5rem}
+.h-20{height:5.0rem}
+.h-24{height:6.0rem}
+.h-3{height:0.75rem}
+.h-5{height:1.25rem}
+.h-6{height:1.5rem}
+.h-8{height:2.0rem}
+.h-9{height:2.25rem}
+.hover\:bg-amber-400:hover{background-color:#fbbf24}
+.hover\:bg-amber-500:hover{background-color:#f59e0b}
+.hover\:bg-slate-800:hover{background-color:#1e293b}
+.hover\:border-amber-500:hover{border-color:#f59e0b}
+.hover\:text-amber-300:hover{color:#fcd34d}
+.hover\:text-amber-400:hover{color:#fbbf24}
+.hover\:text-black:hover{color:#000}
+.inline-block{display:inline-block}
+.italic{font-style:italic}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.left-2{left:0.5rem}
+.list-none{list-style:none}
+.max-w-5xl{max-width:64rem}
+.max-w-6xl{max-width:72rem}
+.max-w-\[16rem\]{max-width:16rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-5{margin-bottom:1.25rem}
+.mb-8{margin-bottom:2.0rem}
+.min-w-0{min-width:0}
+.mt-2{margin-top:0.5rem}
+.mt-3{margin-top:0.75rem}
+.mt-4{margin-top:1.0rem}
+.mt-6{margin-top:1.5rem}
+.mt-auto{margin-top:auto}
+.mx-auto{margin-inline:auto}
+.object-contain{object-fit:contain}
+.overflow-hidden{overflow:hidden}
+.p-4{padding:1.0rem}
+.p-6{padding:1.5rem}
+.p-8{padding:2.0rem}
+.pb-5{padding-bottom:1.25rem}
+.placeholder\:text-slate-400::placeholder{color:#94a3b8}
+.pr-4{padding-right:1.0rem}
+.pt-3{padding-top:0.75rem}
+.pt-4{padding-top:1.0rem}
+.px-14{padding-inline:3.5rem}
+.px-3{padding-inline:0.75rem}
+.px-4{padding-inline:1.0rem}
+.px-6{padding-inline:1.5rem}
+.py-1{padding-block:0.25rem}
+.py-10{padding-block:2.5rem}
+.py-3{padding-block:0.75rem}
+.py-6{padding-block:1.5rem}
+.py-8{padding-block:2.0rem}
+.relative{position:relative}
+.resize-y{resize:vertical}
+.right-0{right:0.0rem}
+.right-2{right:0.5rem}
+.ring-amber-300{--respaldo-ring:#fcd34d}
+.rounded-2xl{border-radius:1rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.scroll-smooth{scroll-behavior:smooth}
+.shadow-lg{box-shadow:0 10px 15px -3px #0002,0 4px 6px -4px #0002}
+.shadow-xl{box-shadow:0 20px 25px -5px #0002,0 8px 10px -6px #0002}
+.shrink-0{flex-shrink:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-4xl{font-size:2.25rem;line-height:2.5rem}
+.text-amber-400{color:#fbbf24}
+.text-amber-500{color:#f59e0b}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-black{color:#000}
+.text-center{text-align:center}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-slate-200{color:#e2e8f0}
+.text-slate-300{color:#cbd5e1}
+.text-slate-400{color:#94a3b8}
+.text-slate-50{color:#f8fafc}
+.text-sm{font-size:0.875rem;line-height:1.25rem}
+.text-white{color:#fff}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:0.75rem;line-height:1rem}
+.top-1\/2{top:50%}
+.top-full{top:100%}
+.tracking-wide{letter-spacing:.025em}
+.tracking-wider{letter-spacing:.05em}
+.tracking-widest{letter-spacing:.1em}
+.transition-colors{transition-property:color,background-color,border-color,text-decoration-color;transition-duration:150ms}
+.transition-transform{transition-property:transform;transition-duration:150ms}
+.underline{text-decoration:underline}
+.uppercase{text-transform:uppercase}
+.w-10{width:2.5rem}
+.w-14{width:3.5rem}
+.w-20{width:5.0rem}
+.w-24{width:6.0rem}
+.w-3{width:0.75rem}
+.w-48{width:12.0rem}
+.w-5{width:1.25rem}
+.w-6{width:1.5rem}
+.w-64{width:16.0rem}
+.w-8{width:2.0rem}
+.w-9{width:2.25rem}
+.w-full{width:100%}
+.w-max{width:max-content}
+.z-50{z-index:50}
+.duration-300{transition-duration:300ms}
+.duration-700{transition-duration:700ms}
+.hidden{display:none}
+.leading-relaxed{line-height:1.625}
+.leading-tight{line-height:1.25}
+#slide1:checked~.peer-checked\/slide1\:translate-x-0{transform:translateX(-0%)}
+#slide1:checked~.peer-checked\/slide1\:block{display:block}
+#slide1:checked~div>label[for="slide1"]{background-color:#f59e0b}
+#slide1:focus-visible~div>label[for="slide1"]{box-shadow:0 0 0 2px #fcd34d}
+#slide2:checked~.peer-checked\/slide2\:-translate-x-full{transform:translateX(-100%)}
+#slide2:checked~.peer-checked\/slide2\:block{display:block}
+#slide2:checked~div>label[for="slide2"]{background-color:#f59e0b}
+#slide2:focus-visible~div>label[for="slide2"]{box-shadow:0 0 0 2px #fcd34d}
+#slide3:checked~.peer-checked\/slide3\:-translate-x-\[200\%\]{transform:translateX(-200%)}
+#slide3:checked~.peer-checked\/slide3\:block{display:block}
+#slide3:checked~div>label[for="slide3"]{background-color:#f59e0b}
+#slide3:focus-visible~div>label[for="slide3"]{box-shadow:0 0 0 2px #fcd34d}
+#slide4:checked~.peer-checked\/slide4\:-translate-x-\[300\%\]{transform:translateX(-300%)}
+#slide4:checked~.peer-checked\/slide4\:block{display:block}
+#slide4:checked~div>label[for="slide4"]{background-color:#f59e0b}
+#slide4:focus-visible~div>label[for="slide4"]{box-shadow:0 0 0 2px #fcd34d}
+summary::-webkit-details-marker{display:none}
+#pausar-resenas:checked~label[for="pausar-resenas"]>span:first-child{display:none}
+#pausar-resenas:checked~label[for="pausar-resenas"]>span:last-child{display:inline}
+#pausar-resenas:focus-visible~label[for="pausar-resenas"]{outline:2px solid #fcd34d}
+@media (min-width:640px){
+.sm\:flex-row{flex-direction:row}
+.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm\:w-80{width:20.0rem}
+}
+@media (min-width:768px){
+.md\:flex{display:flex}
+.md\:flex-row{flex-direction:row}
+.md\:gap-12{gap:3.0rem}
+.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md\:h-10{height:2.5rem}
+.md\:h-24{height:6.0rem}
+.md\:hidden{display:none}
+.md\:justify-start{justify-content:flex-start}
+.md\:left-4{left:1.0rem}
+.md\:px-16{padding-inline:4.0rem}
+.md\:py-10{padding-block:2.5rem}
+.md\:py-12{padding-block:3.0rem}
+.md\:py-16{padding-block:4.0rem}
+.md\:right-4{right:1.0rem}
+.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}
+.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}
+.md\:text-left{text-align:left}
+.md\:w-10{width:2.5rem}
+.md\:w-24{width:6.0rem}
+}
+@media (min-width:1024px){
+.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lg\:text-5xl{font-size:3rem;line-height:1}
+}
+@media (prefers-reduced-motion:no-preference){
+.motion-safe\:hover\:-translate-y-1:hover{transform:translateY(-.25rem)}
+}
+@media (prefers-reduced-motion:reduce){
+.motion-reduce\:hidden{display:none}
+.motion-reduce\:overflow-x-auto{overflow-x:auto}
+.motion-reduce\:scroll-auto{scroll-behavior:auto}
+.motion-reduce\:transform-none{transform:none}
+.motion-reduce\:transition-none{transition-property:none}
+}
+}
+    </style>
+</head>
+<!-- Los colores arbitrarios reproducen aproximadamente la referencia; font-sans se hereda. -->
+<body class="bg-[#111827] text-slate-50 font-sans">
+    <!-- 1. HEADER: Flexbox separa marca y navegación. El menú móvil usa details/summary nativos. -->
+    <header class="relative z-50">
+        <div class="max-w-5xl mx-auto px-6 py-6 flex justify-between items-center">
+            <a href="#inicio" class="flex items-center gap-2 text-xl font-bold tracking-wide">
+                <img src="img/search.svg" alt="" class="w-6 h-6">
+                <span>Lex &amp; Orden</span>
+            </a>
+            <!-- hidden md:flex: solo se muestra desde 768px. -->
+            <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+                <a href="#servicios" class="hover:text-amber-400 transition-colors duration-300">Servicios</a>
+                <a href="#galeria" class="hover:text-amber-400 transition-colors duration-300">Galería</a>
+                <a href="#proceso" class="hover:text-amber-400 transition-colors duration-300">Proceso</a>
+                <a href="#resenas" class="hover:text-amber-400 transition-colors duration-300">Reseñas</a>
+                <a href="#contacto" class="hover:text-amber-400 transition-colors duration-300">Contacto</a>
+            </nav>
+            <!-- details conserva el estado abierto/cerrado de forma nativa. -->
+            <details class="relative md:hidden">
+                <summary aria-label="Menú de navegación" class="cursor-pointer list-none text-2xl text-amber-400 [&::-webkit-details-marker]:hidden">☰</summary>
+                <nav aria-label="Navegación móvil" class="absolute right-0 top-full mt-3 z-50 w-48 bg-[#233044] border border-slate-700 rounded-xl shadow-lg p-4 flex flex-col gap-4 text-sm">
+                    <a href="#servicios" class="hover:text-amber-400 transition-colors duration-300">Servicios</a>
+                    <a href="#galeria" class="hover:text-amber-400 transition-colors duration-300">Galería</a>
+                    <a href="#proceso" class="hover:text-amber-400 transition-colors duration-300">Proceso</a>
+                    <a href="#resenas" class="hover:text-amber-400 transition-colors duration-300">Reseñas</a>
+                    <a href="#contacto" class="hover:text-amber-400 transition-colors duration-300">Contacto</a>
+                </nav>
+            </details>
+        </div>
+    </header>
+    <main>
+        <!-- 2. HERO: degradado v3, una columna base y dos desde md (768px). -->
+        <section id="inicio" class="bg-gradient-to-tr from-[#111827] via-[#111827] to-[#302719] border-b border-slate-800">
+            <div class="max-w-5xl mx-auto px-6 py-10 md:py-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div>
+                    <span class="inline-block bg-amber-500/[0.15] text-amber-400 text-xs font-bold uppercase rounded-full px-3 py-1">Asesoría Penal &amp; Investigación Privada</span>
+                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mt-4">Defensa estratégica respaldada por evidencia real</h1>
+                    <p class="text-slate-300 text-base leading-relaxed mt-4">Combinamos rigor jurídico, peritaje policial y análisis investigativo para proteger tus derechos en cada etapa del proceso legal.</p>
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-3 mt-6 text-center">
+                        <a href="#contacto" class="bg-amber-500 text-black font-bold text-sm px-6 py-3 rounded-lg hover:bg-amber-400 transition-colors duration-300">Solicitar consulta</a>
+                        <a href="#servicios" class="border border-slate-700 text-white font-bold text-sm px-6 py-3 rounded-lg hover:bg-slate-800 transition-colors duration-300">Ver áreas clave</a>
+                    </div>
+                </div>
+                <div class="flex justify-center items-center">
+                    <div class="bg-[#233044] border border-slate-700 rounded-2xl shadow-xl p-8 w-full max-w-[16rem] flex flex-col items-center gap-4">
+                        <img src="img/courthouse.png" alt="" class="w-24 h-24 object-contain">
+                        <p class="text-amber-400 font-bold text-sm text-center">Respaldo Legal Integral</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 3. SERVICIOS: Grid responsive 1/2/4 columnas; cada article es una tarjeta independiente. -->
+        <section id="servicios" class="bg-[#111827] py-10 md:py-16">
+            <div class="max-w-6xl mx-auto px-6">
+                <header class="text-center mb-8">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Especialidades</span>
+                    <h2 class="text-2xl md:text-3xl font-bold mt-3">Áreas de Práctica y Peritaje</h2>
+                    <p class="text-slate-300 text-sm mt-3">Cuatro pilares fundamentales con atención personalizada y seguimiento continuo.</p>
+                </header>
+                <!-- Mobile first: 1 columna, 2 desde 640px y 4 desde 1024px. -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <article class="bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col motion-safe:hover:-translate-y-1 transition-transform duration-300 motion-reduce:transform-none">
+                        <div class="bg-[#151F30] w-14 h-14 rounded-xl flex items-center justify-center">
+                            <img src="img/courthouse.png" alt="" class="w-9 h-9 object-contain">
+                        </div>
+                        <h3 class="text-base font-bold mt-4">Litigio en Tribunales</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-2">Representación técnica en audiencias, recursos de apelación y defensa constitucional.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-3">Fuente: <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">Flaticon — Hilmy Abiyyu A.</a></small>
+                    </article>
+                    <article class="bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col motion-safe:hover:-translate-y-1 transition-transform duration-300 motion-reduce:transform-none">
+                        <div class="bg-[#151F30] w-14 h-14 rounded-xl flex items-center justify-center">
+                            <img src="img/detective.png" alt="" class="w-9 h-9 object-contain">
+                        </div>
+                        <h3 class="text-base font-bold mt-4">Investigación Privada</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-2">Recolección lícita de pruebas, reconstrucción de hechos y análisis documental.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-3">Fuente: <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">Flaticon — Hilmy Abiyyu A.</a></small>
+                    </article>
+                    <article class="bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col motion-safe:hover:-translate-y-1 transition-transform duration-300 motion-reduce:transform-none">
+                        <div class="bg-[#151F30] w-14 h-14 rounded-xl flex items-center justify-center">
+                            <img src="img/policeman.png" alt="" class="w-9 h-9 object-contain">
+                        </div>
+                        <h3 class="text-base font-bold mt-4">Auditoría Policial</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-2">Revisión de cadenas de custodia, actas de detención y cumplimiento de protocolos.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-3">Fuente: <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">Flaticon — Hilmy Abiyyu A.</a></small>
+                    </article>
+                    <article class="bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col motion-safe:hover:-translate-y-1 transition-transform duration-300 motion-reduce:transform-none">
+                        <div class="bg-[#151F30] w-14 h-14 rounded-xl flex items-center justify-center">
+                            <img src="img/handcuffs.png" alt="" class="w-9 h-9 object-contain">
+                        </div>
+                        <h3 class="text-base font-bold mt-4">Defensa Penal Urgente</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-2">Asistencia inmediata ante detenciones, medidas cautelares y procesos penales.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-3">Fuente: <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">Flaticon — Hilmy Abiyyu A.</a></small>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- 4. GALERÍA: radios del mismo grupo, labels y variantes peer; no requiere eventos JS. -->
+        <section id="galeria" class="bg-[#151F30] py-10 md:py-16">
+            <div class="max-w-5xl mx-auto px-6">
+                <header class="text-center mb-8">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Recorrido Visual</span>
+                    <h2 class="text-2xl md:text-3xl font-bold mt-3">Nuestros Recursos en Acción</h2>
+                    <p class="text-slate-300 text-sm mt-3">Desliza entre los cuatro ejes operativos utilizando los controles del carrusel.</p>
+                </header>
+                <div class="relative overflow-hidden bg-[#233044] rounded-xl border border-slate-700">
+                    <!-- Los radios controlan la diapositiva activa -->
+                    <input type="radio" name="galeria" id="slide1" aria-label="Diapositiva 1" class="peer/slide1 sr-only" checked>
+                    <input type="radio" name="galeria" id="slide2" aria-label="Diapositiva 2" class="peer/slide2 sr-only">
+                    <input type="radio" name="galeria" id="slide3" aria-label="Diapositiva 3" class="peer/slide3 sr-only">
+                    <input type="radio" name="galeria" id="slide4" aria-label="Diapositiva 4" class="peer/slide4 sr-only">
+                    <!-- Pista w-full: cada article w-full shrink-0 ocupa una ventana completa.
+                         translate-x desplaza 0%, -100%, -200% o -300% según el radio activo. -->
+                    <div class="flex w-full transition-transform duration-700 ease-in-out motion-reduce:transition-none
+                                peer-checked/slide1:translate-x-0 peer-checked/slide2:-translate-x-full
+                                peer-checked/slide3:-translate-x-[200%] peer-checked/slide4:-translate-x-[300%]">
+                        <article class="w-full shrink-0 flex flex-col items-center justify-center text-center px-14 md:px-16 py-8 md:py-10">
+                            <img src="img/courthouse.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-contain mb-5">
+                            <h3 class="text-xl font-bold">01. Sede Judicial</h3>
+                            <p class="text-slate-300 text-sm mt-3">Estrategia procesal sólida ante juzgados y tribunales colegiados.</p>
+                            <small class="text-xs text-amber-400 mt-3">Fuente: Hilmy Abiyyu A. (Flaticon)</small>
+                        </article>
+                        <article class="w-full shrink-0 flex flex-col items-center justify-center text-center px-14 md:px-16 py-8 md:py-10">
+                            <img src="img/detective.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-contain mb-5">
+                            <h3 class="text-xl font-bold">02. Investigación de Campo</h3>
+                            <p class="text-slate-300 text-sm mt-3">Verificación de testimonios, peritajes técnicos y análisis forense.</p>
+                            <small class="text-xs text-amber-400 mt-3">Fuente: Hilmy Abiyyu A. (Flaticon)</small>
+                        </article>
+                        <article class="w-full shrink-0 flex flex-col items-center justify-center text-center px-14 md:px-16 py-8 md:py-10">
+                            <img src="img/policeman.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-contain mb-5">
+                            <h3 class="text-xl font-bold">03. Control de Procedimientos</h3>
+                            <p class="text-slate-300 text-sm mt-3">Evaluación estricta de la legalidad en actuaciones e informes policiales.</p>
+                            <small class="text-xs text-amber-400 mt-3">Fuente: Hilmy Abiyyu A. (Flaticon)</small>
+                        </article>
+                        <article class="w-full shrink-0 flex flex-col items-center justify-center text-center px-14 md:px-16 py-8 md:py-10">
+                            <img src="img/handcuffs.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-contain mb-5">
+                            <h3 class="text-xl font-bold">04. Garantías y Debido Proceso</h3>
+                            <p class="text-slate-300 text-sm mt-3">Protección efectiva de derechos fundamentales desde el primer minuto.</p>
+                            <small class="text-xs text-amber-400 mt-3">Fuente: Hilmy Abiyyu A. (Flaticon)</small>
+                        </article>
+                    </div>
+                    <!-- Indicadores: la variante arbitraria usa el id del radio y ~ para seleccionar el label hijo del hermano posterior. -->
+                    <div class="flex justify-center gap-3 pb-5
+                                [#slide1:checked~&>label:nth-child(1)]:bg-amber-500 [#slide1:focus-visible~&>label:nth-child(1)]:ring-2
+                                [#slide2:checked~&>label:nth-child(2)]:bg-amber-500 [#slide2:focus-visible~&>label:nth-child(2)]:ring-2
+                                [#slide3:checked~&>label:nth-child(3)]:bg-amber-500 [#slide3:focus-visible~&>label:nth-child(3)]:ring-2
+                                [#slide4:checked~&>label:nth-child(4)]:bg-amber-500 [#slide4:focus-visible~&>label:nth-child(4)]:ring-2">
+                        <label for="slide1" class="w-3 h-3 rounded-full bg-slate-500 cursor-pointer ring-amber-300"><span class="sr-only">Diapositiva 1</span></label>
+                        <label for="slide2" class="w-3 h-3 rounded-full bg-slate-500 cursor-pointer ring-amber-300"><span class="sr-only">Diapositiva 2</span></label>
+                        <label for="slide3" class="w-3 h-3 rounded-full bg-slate-500 cursor-pointer ring-amber-300"><span class="sr-only">Diapositiva 3</span></label>
+                        <label for="slide4" class="w-3 h-3 rounded-full bg-slate-500 cursor-pointer ring-amber-300"><span class="sr-only">Diapositiva 4</span></label>
+                    </div>
+                    <!-- Cada par aparece solo con su radio activo; for selecciona el radio anterior o siguiente. -->
+                    <div class="hidden peer-checked/slide1:block">
+                        <label for="slide4" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❮</span><span class="sr-only">Diapositiva anterior</span></label>
+                        <label for="slide2" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❯</span><span class="sr-only">Diapositiva siguiente</span></label>
+                    </div>
+                    <div class="hidden peer-checked/slide2:block">
+                        <label for="slide1" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❮</span><span class="sr-only">Diapositiva anterior</span></label>
+                        <label for="slide3" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❯</span><span class="sr-only">Diapositiva siguiente</span></label>
+                    </div>
+                    <div class="hidden peer-checked/slide3:block">
+                        <label for="slide2" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❮</span><span class="sr-only">Diapositiva anterior</span></label>
+                        <label for="slide4" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❯</span><span class="sr-only">Diapositiva siguiente</span></label>
+                    </div>
+                    <div class="hidden peer-checked/slide4:block">
+                        <label for="slide3" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❮</span><span class="sr-only">Diapositiva anterior</span></label>
+                        <label for="slide1" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center cursor-pointer hover:bg-amber-500 hover:text-black"><span aria-hidden="true">❯</span><span class="sr-only">Diapositiva siguiente</span></label>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 5. PROCESO: Grid de tres etapas; flex-col y mt-auto alinean los créditos abajo. -->
+        <section id="proceso" class="bg-[#111827] py-10 md:py-16">
+            <div class="max-w-6xl mx-auto px-6">
+                <header class="text-center mb-8">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Metodología</span>
+                    <h2 class="text-2xl md:text-3xl font-bold mt-3">¿Cómo abordamos cada caso?</h2>
+                    <p class="text-slate-300 text-sm mt-3">Un flujo transparente diseñado para responder con rapidez y precisión técnica.</p>
+                </header>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="bg-[#1e293b] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                        <span class="text-4xl font-bold text-amber-500">01</span>
+                        <h3 class="text-lg font-bold mt-4">Diagnóstico Inicial</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">Evaluamos la carpeta de investigación, antecedentes y riesgos procesales inmediatos.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-4">Fuente: <span class="text-amber-400">Protocolo Interno Lex &amp; Orden</span></small>
+                    </article>
+                    <article class="bg-[#1e293b] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                        <span class="text-4xl font-bold text-amber-500">02</span>
+                        <h3 class="text-lg font-bold mt-4">Recopilación Probatoria</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">Coordinamos peritajes independientes, entrevistas y análisis de cadena de custodia.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-4">Fuente: <span class="text-amber-400">Protocolo Interno Lex &amp; Orden</span></small>
+                    </article>
+                    <article class="bg-[#1e293b] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                        <span class="text-4xl font-bold text-amber-500">03</span>
+                        <h3 class="text-lg font-bold mt-4">Defensa en Audiencia</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">Sustentamos la teoría del caso con argumentos claros, pruebas sólidas y seguimiento continuo.</p>
+                        <small class="block text-xs text-slate-400 mt-auto pt-4">Fuente: <span class="text-amber-400">Protocolo Interno Lex &amp; Orden</span></small>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- 6. RESEÑAS: pista w-max con dos grupos iguales y animación definida con @keyframes en el head. -->
+        <section id="resenas" class="bg-[#151F30] py-10 md:py-16">
+            <div class="max-w-6xl mx-auto px-6">
+                <header class="text-center mb-8">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Recomendaciones</span>
+                    <h2 class="text-2xl md:text-3xl font-bold mt-3">Lo que dicen nuestros clientes</h2>
+                    <p class="text-slate-300 text-sm mt-3">Testimonios continuos sobre nuestra atención jurídica y rigor investigativo.</p>
+                </header>
+                <!-- Checkbox: pausa persistente; el CSS del head también pausa al pasar el cursor o recibir foco. -->
+                <input type="checkbox" id="pausar-resenas" class="peer sr-only motion-reduce:hidden">
+                <label for="pausar-resenas" class="inline-block mb-3 cursor-pointer text-sm text-amber-400 peer-focus-visible:ring-2 [#pausar-resenas:checked~&>span:first-child]:hidden [#pausar-resenas:checked~&>span:last-child]:inline motion-reduce:hidden"><span>Pausar reseñas</span><span class="hidden">Reanudar reseñas</span></label>
+                <div tabindex="0" aria-label="Carrusel de reseñas" class="ventana-resenas overflow-hidden motion-reduce:overflow-x-auto">
+                    <div class="flex w-max animate-carrusel">
+                        <!-- Grupo original -->
+                        <div class="flex gap-4 pr-4">
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Su auditoría policial detectó inconsistencias clave en el acta y logramos el sobreseimiento en la primera audiencia.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Carlos Mendoza — Defensa Penal</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Reseña verificada de cliente — Lex &amp; Orden</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Atención inmediata a medianoche y acompañamiento claro en todo momento. Transmiten muchísima seguridad.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Laura Jiménez — Asesoría Urgente</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Directorio Jurídico Nacional</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“El informe de investigación privada fue determinante para respaldar nuestra postura ante el tribunal.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Roberto Paredes — Litigio Corporativo</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Reseña verificada de cliente — Lex &amp; Orden</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Profesionalismo impecable, explican cada paso sin tecnicismos innecesarios y cumplen cada plazo.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Valeria Soto — Defensa Constitucional</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Encuesta de Satisfacción 2026</span></small>
+                            </article>
+                        </div>
+                        <!-- Copia idéntica: aria-hidden evita repetir los testimonios en lectores de pantalla.
+                             motion-reduce:hidden elimina la copia cuando no se anima. -->
+                        <div class="flex gap-4 pr-4 motion-reduce:hidden" aria-hidden="true">
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Su auditoría policial detectó inconsistencias clave en el acta y logramos el sobreseimiento en la primera audiencia.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Carlos Mendoza — Defensa Penal</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Reseña verificada de cliente — Lex &amp; Orden</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Atención inmediata a medianoche y acompañamiento claro en todo momento. Transmiten muchísima seguridad.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Laura Jiménez — Asesoría Urgente</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Directorio Jurídico Nacional</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“El informe de investigación privada fue determinante para respaldar nuestra postura ante el tribunal.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Roberto Paredes — Litigio Corporativo</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Reseña verificada de cliente — Lex &amp; Orden</span></small>
+                            </article>
+                            <article class="w-64 sm:w-80 shrink-0 bg-[#233044] border border-slate-700 rounded-xl p-6 shadow-lg flex flex-col">
+                                <div class="text-amber-400 text-lg tracking-wider" aria-label="5 de 5 estrellas">★★★★★</div>
+                                <blockquote class="text-slate-300 text-sm italic leading-relaxed mt-3 flex-1"><p>“Profesionalismo impecable, explican cada paso sin tecnicismos innecesarios y cumplen cada plazo.”</p></blockquote>
+                                <p class="text-white text-sm font-bold mt-4">Valeria Soto — Defensa Constitucional</p>
+                                <small class="block text-xs text-slate-400 mt-3">Fuente: <span class="text-amber-400">Encuesta de Satisfacción 2026</span></small>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 7. CONTACTO: Grid responsive, enlaces de contacto y formulario con validación nativa. -->
+        <section id="contacto" class="bg-[#111827] py-10 md:py-16">
+            <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="min-w-0">
+                    <span class="text-amber-500 text-xs font-bold uppercase tracking-widest">Contacto Directo</span>
+                    <h2 class="text-2xl md:text-3xl font-bold leading-tight mt-3">Agenda una evaluación confidencial</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed mt-4">Cuéntanos brevemente tu situación. Nuestro equipo responderá con absoluta reserva y orientación inicial.</p>
+                    <ul class="space-y-4 mt-6">
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <img src="img/user.svg" alt="" class="w-5 h-5 shrink-0">
+                            <span>Atención personalizada 24/7</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <img src="img/envelope.svg" alt="" class="w-5 h-5 shrink-0">
+                            <a href="mailto:contacto@lexyorden.ejemplo" class="break-all hover:text-amber-400 transition-colors">contacto@lexyorden.ejemplo</a>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <img src="img/whatsapp.svg" alt="" class="w-5 h-5 shrink-0">
+                            <a href="tel:+525500000000" class="hover:text-amber-400 transition-colors">+52 55 0000 0000</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="min-w-0">
+                    <!-- Formulario de práctica: required y type=email validan; name identifica cada dato. No existe servidor receptor. -->
+                    <form method="post" class="bg-[#233044] border border-slate-700 rounded-xl shadow-lg p-6 space-y-4">
+                        <div>
+                            <label for="nombre" class="block text-sm font-medium text-slate-200 mb-2">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Martínez" required class="w-full bg-[#111827] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                        </div>
+                        <div>
+                            <label for="correo" class="block text-sm font-medium text-slate-200 mb-2">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="ana@correo.com" required class="w-full bg-[#111827] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                        </div>
+                        <div>
+                            <label for="caso" class="block text-sm font-medium text-slate-200 mb-2">Resumen del caso</label>
+                            <textarea id="caso" name="caso" placeholder="Describe brevemente tu consulta..." rows="5" required class="w-full bg-[#111827] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 transition-colors resize-y"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-500 text-black font-bold text-sm rounded-lg px-6 py-3 cursor-pointer hover:bg-amber-400 transition-colors duration-300">Enviar consulta</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- 8. FOOTER: flex-col en móvil, flex-row desde md; créditos y enlaces provisionales. -->
+    <footer class="bg-[#111827] border-t border-slate-800 py-8">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <a href="#inicio" class="flex items-center justify-center md:justify-start gap-2 text-lg font-bold">
+                    <img src="img/search.svg" alt="" class="w-5 h-5">
+                    <span>Lex &amp; Orden</span>
+                </a>
+                <p class="text-xs text-slate-400 mt-2">Sitio SPA desarrollado únicamente con HTML5 y CSS3.</p>
+                <small class="block text-xs text-slate-400 mt-2">Créditos de íconos: íconos diseñados por <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline hover:text-amber-300">Hilmy Abiyyu A. en Flaticon.</a></small>
+            </div>
+            <!-- Enlaces sociales provisionales -->
+            <nav aria-label="Redes sociales" class="flex items-center gap-3">
+                <a href="#" class="w-10 h-10 bg-[#233044] border border-slate-700 rounded-lg flex items-center justify-center hover:bg-amber-500 hover:border-amber-500 transition-colors duration-300">
+                    <img src="img/instagram.svg" alt="Instagram" class="w-5 h-5">
+                </a>
+                <a href="#" class="w-10 h-10 bg-[#233044] border border-slate-700 rounded-lg flex items-center justify-center hover:bg-amber-500 hover:border-amber-500 transition-colors duration-300">
+                    <img src="img/whatsapp.svg" alt="WhatsApp" class="w-5 h-5">
+                </a>
+                <a href="mailto:contacto@lexyorden.ejemplo" class="w-10 h-10 bg-[#233044] border border-slate-700 rounded-lg flex items-center justify-center hover:bg-amber-500 hover:border-amber-500 transition-colors duration-300">
+                    <img src="img/envelope.svg" alt="Correo electrónico" class="w-5 h-5">
+                </a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
